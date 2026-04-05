@@ -1,0 +1,265 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "Products API",
+  "collectionId": "tc-products-crud-001",
+  "dateExported": "2026-04-06",
+  "version": "1.1",
+  "folders": [
+    {
+      "id": "folder-products",
+      "name": "Products",
+      "containerId": ""
+    }
+  ],
+  "requests": [
+    {
+      "id": "req-001",
+      "name": "GET All Products",
+      "method": "GET",
+      "url": "http://localhost:3000/api/products",
+      "headers": [],
+      "body": {},
+      "sortNum": 1,
+      "folderId": "folder-products",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json",
+          "custom": "success",
+          "action": "equal",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "id": "req-002",
+      "name": "GET All Products (filter by category)",
+      "method": "GET",
+      "url": "http://localhost:3000/api/products?category=Electronics",
+      "headers": [],
+      "body": {},
+      "sortNum": 2,
+      "folderId": "folder-products",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "id": "req-003",
+      "name": "GET Single Product by ID",
+      "method": "GET",
+      "url": "http://localhost:3000/api/products/a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "headers": [],
+      "body": {},
+      "sortNum": 3,
+      "folderId": "folder-products",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json",
+          "custom": "data.name",
+          "action": "equal",
+          "value": "Wireless Keyboard"
+        }
+      ]
+    },
+    {
+      "id": "req-004",
+      "name": "GET Single Product — 404 Not Found",
+      "method": "GET",
+      "url": "http://localhost:3000/api/products/non-existent-id",
+      "headers": [],
+      "body": {},
+      "sortNum": 4,
+      "folderId": "folder-products",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json",
+          "custom": "success",
+          "action": "equal",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "id": "req-005",
+      "name": "POST Create Product",
+      "method": "POST",
+      "url": "http://localhost:3000/api/products",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Mechanical Keyboard\",\n  \"description\": \"TKL mechanical keyboard with blue switches\",\n  \"price\": 89.99,\n  \"category\": \"Electronics\",\n  \"inStock\": true\n}"
+      },
+      "sortNum": 5,
+      "folderId": "folder-products",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "json",
+          "custom": "data.name",
+          "action": "equal",
+          "value": "Mechanical Keyboard"
+        },
+        {
+          "type": "json",
+          "custom": "data.id",
+          "action": "notEqual",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "req-006",
+      "name": "POST Create Product — 400 Validation Error (missing name)",
+      "method": "POST",
+      "url": "http://localhost:3000/api/products",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"price\": 19.99\n}"
+      },
+      "sortNum": 6,
+      "folderId": "folder-products",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json",
+          "custom": "success",
+          "action": "equal",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "id": "req-007",
+      "name": "PUT Update Product",
+      "method": "PUT",
+      "url": "http://localhost:3000/api/products/b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Premium Standing Desk\",\n  \"description\": \"Electric height-adjustable desk with memory presets\",\n  \"price\": 399.99,\n  \"category\": \"Furniture\",\n  \"inStock\": true\n}"
+      },
+      "sortNum": 7,
+      "folderId": "folder-products",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json",
+          "custom": "data.name",
+          "action": "equal",
+          "value": "Premium Standing Desk"
+        },
+        {
+          "type": "json",
+          "custom": "data.price",
+          "action": "equal",
+          "value": "399.99"
+        }
+      ]
+    },
+    {
+      "id": "req-008",
+      "name": "DELETE Product",
+      "method": "DELETE",
+      "url": "http://localhost:3000/api/products/c3d4e5f6-a7b8-9012-cdef-123456789012",
+      "headers": [],
+      "body": {},
+      "sortNum": 8,
+      "folderId": "folder-products",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json",
+          "custom": "message",
+          "action": "equal",
+          "value": "Product deleted successfully."
+        }
+      ]
+    },
+    {
+      "id": "req-009",
+      "name": "DELETE Product — 404 Not Found",
+      "method": "DELETE",
+      "url": "http://localhost:3000/api/products/c3d4e5f6-a7b8-9012-cdef-123456789012",
+      "headers": [],
+      "body": {},
+      "sortNum": 9,
+      "folderId": "folder-products",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        }
+      ]
+    },
+    {
+      "id": "req-010",
+      "name": "GET Unknown Route — 404",
+      "method": "GET",
+      "url": "http://localhost:3000/api/unknown",
+      "headers": [],
+      "body": {},
+      "sortNum": 10,
+      "folderId": "folder-products",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        }
+      ]
+    }
+  ]
+}
